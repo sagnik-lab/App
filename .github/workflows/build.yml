@@ -81,8 +81,16 @@ jobs:
         if: always()
         run: rm -f ${{ github.workspace }}/release.keystore
 
+      - name: Collect APK files only
+        run: |
+          mkdir -p apk-output
+          find source/app/build/outputs/apk -type f -name "*.apk" -exec cp {} apk-output/ \;
+          echo "Collected APKs:"
+          ls -la apk-output/
+
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
           name: NomaTune-armeabi-signed
-          path: source/app/build/outputs/apk/**/*.apk
+          path: apk-output/*.apk
+          if-no-files-found: error
