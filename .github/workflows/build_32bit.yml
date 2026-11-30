@@ -1,4 +1,4 @@
-name: Build Signed APK from Zip
+name: name: Build Signed APK from Zip (32-bit ARM)
 
 on:
   workflow_dispatch:
