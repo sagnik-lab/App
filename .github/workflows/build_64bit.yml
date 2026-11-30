@@ -1,5 +1,5 @@
 
-name: Build Signed APK (64-bit ARM)
+name: Build Signed APK from Zip (64-bit ARM)
 
 on:
   workflow_dispatch:
